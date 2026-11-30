@@ -43,7 +43,7 @@ Logistics Cost Management provides APIs to track changes of settlements and exte
 
 ## REST API
 
-* To read more data of a settlement, you normally need a settlement ID you got by synchronisation
+* To read more data of a settlement, you normally need a settlement ID (settlementNumber) you got by synchronisation
 * Authenticate yourself by clicking the Authorize button at the top of the page.
 * Go to the [Swagger UI of the demo engine](https://rz3.aeb.de/demo1billing/swagger/#/Settlement).
 
