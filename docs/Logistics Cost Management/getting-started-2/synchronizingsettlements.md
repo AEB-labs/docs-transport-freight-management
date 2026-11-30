@@ -12,10 +12,13 @@ next:
 ---
 Logistics Cost Management provides APIs to track changes of settlements and external invoices. These APIs allow partner systems to fetch data about changes that happened in Logistics Cost Management. 
 
-> 📘 Typical use cases for synchronization
->
-> * Trace progress of invoice audit or settlement process.
-> * React to status milestones of settlements and external invoices.
+<Callout icon="📘" theme="info">
+  ### Typical use cases for synchronization
+
+  * Trace progress of invoice audit or settlement process.
+  * React to status milestones of settlements and external invoices.
+  * REST extention: Get more fields and the settlement items of synchronized settlements
+</Callout>
 
 # How to synchronize settlements?
 
@@ -35,6 +38,13 @@ Logistics Cost Management provides APIs to track changes of settlements and exte
    * If the partner system could not process the objects successfully it should not call `acknowledgeChangedSettlements`. The next call to `getChangedSettlements` will then return the same objects as before.
 3. Repeat if synchronization is not complete
    * If there are more changed objects to synchronize go back to step 1.
+
+# How to get more data from synchronized settlements?
+
+## REST API
+
+* Authenticate yourself by clicking the Authorize button at the top of the page.
+* Go to the [Swagger UI of the demo engine](https://rz3.aeb.de/demo1billing/swagger/#/Settlement).
 
 # How to synchronize external invoices?
 
