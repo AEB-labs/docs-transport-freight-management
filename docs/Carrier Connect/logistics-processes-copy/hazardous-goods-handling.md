@@ -30,20 +30,21 @@ Hazardous goods data is sent on two levels:
 
 The two levels are **not derived from each other**. If you send hazardous goods items, you also have to set the matching hazardous goods type on every package that contains them, and you have to assign the items to those packages (see [Packing Items](doc:packing-items)).
 
-## 1. Enable hazardous goods handling
+## 1. Check carrier support and enable hazardous goods handling
 
-Two settings must allow hazardous goods. If either one does not, a shipment containing hazardous goods gets the message *"The carrier does not support hazardous goods."* and cannot be completed.
+If the carrier does not support hazardous goods, or hazardous goods shipping is not enabled, a shipment containing hazardous goods gets the message *"The carrier does not support hazardous goods."* and cannot be completed.
 
-1. **Carrier definition – Hazardous goods handling.** Defines what the carrier supports and what Carrier Connect checks:
+1. **Check what is implemented for your carrier.** Whether hazardous goods are implemented for a carrier, and which ones, is listed in the <Anchor label="Carrier Connect service description" target="_blank" href="https://carrier-documentation.app.aeb.com/ui/carrier-documentation/">Carrier Connect service description</Anchor>. Select the carrier and go to the section *Hazardous goods*. For each hazardous goods regulation (for example IATA or ADR) it lists:
 
-   | Setting | Meaning |
-   | --- | --- |
-   | Hazardous goods not supported | The carrier does not support hazardous goods. |
-   | Packed hazardous goods items required | Hazardous goods items are required, and they must be assigned to packages. A shipment with hazardous goods items that are not (or not completely) packed cannot be completed. |
-   | Package indication sufficient | Hazardous goods items are not required. Setting the hazardous goods type on the packages is sufficient. |
-   | Unpacked hazardous goods items allowed | Hazardous goods items are required, but they do not have to be assigned to packages. |
+   * the scope that can be processed: hazardous goods, excepted quantity (EQ), limited quantity (LQ) and special substances such as lithium batteries;
+   * the hazardous goods that have **not** been implemented;
+   * the supported special regulations, if any.
 
-2. **Carrier configuration – Hazardous goods handling.** Must be set to *Hazardous goods shipping*.
+   Example: for *Dachser Road Freight Europe* under ADR, hazardous goods, EQ, LQ and lithium batteries are implemented; genetically modified organisms, radioactive and biological substances and dry ice are not. Supported special regulations: 188, 283, 371, 594.
+
+   Only send hazardous goods that are implemented for the carrier and regulation you use.
+
+2. **Enable hazardous goods shipping in the carrier configuration.** *Hazardous goods handling* must be set to *Hazardous goods shipping*.
 
 <Image border={false} src="https://files.readme.io/3c5357f6983bbcd0a697953378b201b8d28eacd4b8e233debf33f042bf89f03e-image.png" />
 
@@ -142,7 +143,7 @@ The check uses the **effective type** of each packed hazardous goods item:
 | EQ + special substance | ✗ | ✗ | ✗ | ✗ | ✓ |
 | LQ + special substance | ✗ | ✗ | ✗ | ✗ | ✗ |
 
-¹ Error *"Enter at least one hazardous goods item and assign it to the package."* if the carrier definition is set to *Packed hazardous goods items required*.
+¹ Error *"Enter at least one hazardous goods item and assign it to the package."* for carriers that require hazardous goods items to be assigned to packages.
 
 In short:
 
@@ -152,7 +153,7 @@ In short:
 * A `SPECIAL_SUBSTANCE` package may contain only special substances, optionally together with EQ items. **An EQ item in a `SPECIAL_SUBSTANCE` package needs the explicit item type `EQ`.** With `UNDEFINED` it takes over the package type and is rejected.
 * A package containing hazardous goods must never have the type `NONE`.
 
-**Shipment-level check.** If the carrier definition is set to *Packed hazardous goods items required* or *Package indication sufficient*, at least one package must have a hazardous goods type other than `NONE`. Otherwise the shipment gets the message *"At least one package must be marked as hazardous goods or hazardous goods items must be removed."* This check is skipped for accounts with single package handling.
+**Shipment-level check.** Depending on the carrier, at least one package must have a hazardous goods type other than `NONE`. Otherwise the shipment gets the message *"At least one package must be marked as hazardous goods or hazardous goods items must be removed."* This check is skipped for accounts with single package handling.
 
 ## 6. Examples
 
@@ -314,9 +315,9 @@ If a code field contains an unknown value, Carrier Connect does **not** reject t
 
 | Message | Cause | Solution |
 | --- | --- | --- |
-| The carrier does not support hazardous goods. | Hazardous goods handling is not enabled in the carrier definition or the carrier configuration. | Enable both settings (see section 1), or remove the hazardous goods items. |
+| The carrier does not support hazardous goods. | Hazardous goods are not implemented for the carrier, or hazardous goods shipping is not enabled in the carrier configuration. | Check the carrier in the service description and enable hazardous goods shipping (see section 1), or remove the hazardous goods items. |
 | Hazardous goods type not valid. | The package type does not match the packed hazardous goods, e.g. a `NORMAL` package that contains only dry ice. | Set the package type according to the matrix in section 5. |
 | The value "No hazardous goods" is not allowed for field 'Hazardous goods type'. | A package with type `NONE` (or without `hazardousGoodsData`) contains hazardous goods items. | Set `hazardousGoodsData.hazardousGoodsType` on this package according to section 5. |
 | Enter at least one hazardous goods item and assign it to the package. | The package has a hazardous goods type, but no hazardous goods item is packed in it, and the carrier requires packed hazardous goods items. | Assign the hazardous goods item via `containedItems`, or set the package type to `NONE`. |
 | At least one package must be marked as hazardous goods or hazardous goods items must be removed. | The shipment contains hazardous goods, but all packages have the type `NONE`. | Set `hazardousGoodsData.hazardousGoodsType` on the packages that contain the hazardous goods. |
-| The shipment cannot be completed because there are hazardous goods items not or not completely assigned to packages. … | Carrier definition requires packed hazardous goods items. | Assign the full quantity of each hazardous goods item to packages. |
+| The shipment cannot be completed because there are hazardous goods items not or not completely assigned to packages. … | The carrier requires hazardous goods items to be assigned to packages. | Assign the full quantity of each hazardous goods item to packages. |
