@@ -14,12 +14,12 @@ next:
     For more in depth information about specific sections of the API have a look
     at:
   pages:
-    - type: basic
-      slug: referencing-data
+    - slug: referencing-data
       title: 🔗 Referencing data
-    - type: basic
-      slug: additional-values-reference-fields
-      title: 📑 Transmitting references & additional information
+      type: basic
+    - slug: identcodes-for-carriers-services-value-added-services-and
+      title: 📑 Identifiers, references & additional fields
+      type: basic
 ---
 <HTMLBlock>{`
 <style>
